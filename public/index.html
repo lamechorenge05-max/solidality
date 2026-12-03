@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solidarity Cyber — Instant Online Cyber Services</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">SC</span>
+        <span class="brand-name" id="brand-name">Solidarity Cyber</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#order">Order</a>
+        <a href="#contact">Contact</a>
+        <a href="#order" class="btn btn-primary btn-sm">Order Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <span class="badge">Instant Online Cyber Services</span>
+          <h1 id="hero-tagline">We offer fast, reliable & affordable online document services.</h1>
+          <p class="hero-sub">
+            Passport photos, KRA returns, TSC services, HELB applications, CV writing, Windows setup, Office installation — all handled professionally.
+          </p>
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-primary">Browse Services</a>
+            <a id="whatsapp-hero" href="#" class="btn btn-ghost" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          </div>
+          <div class="hero-trust">
+            <span>✓ Pay before or after</span>
+            <span>✓ M-Pesa secure</span>
+            <span>✓ Fast turnaround</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Our Services</h2>
+          <p>Choose what you need, and we'll get started right away.</p>
+        </div>
+        <div id="services-loading" class="loading-block">
+          <span class="spinner"></span> Loading services...
+        </div>
+        <div id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- Order form -->
+    <section class="order-section" id="order">
+      <div class="container">
+        <div class="section-head">
+          <h2>Place Your Order</h2>
+          <p>Tell us what you need. Pay now or after the work is done — your choice.</p>
+        </div>
+        <div class="order-card">
+          <form id="order-form" novalidate>
+            <div class="form-row">
+              <label for="service">Service</label>
+              <select id="service" required></select>
+              <div class="service-meta" id="service-meta"></div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="name">Full Name</label>
+                <input id="name" type="text" placeholder="e.g. John Doe" autocomplete="name" required maxlength="120" />
+              </div>
+              <div class="form-field">
+                <label for="email">Email <small>(for updates)</small></label>
+                <input id="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="120" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="phone">M-Pesa Phone Number</label>
+              <input id="phone" type="tel" placeholder="07XXXXXXXX" autocomplete="tel" required />
+            </div>
+
+            <div class="form-field">
+              <label for="description">Describe what you need</label>
+              <textarea id="description" rows="4" placeholder="Give us details: what document, any specific requirements..." required maxlength="5000"></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="requirements">Additional Requirements <small>(optional)</small></label>
+              <textarea id="requirements" rows="2" placeholder="Deadline, formatting preferences, etc." maxlength="2000"></textarea>
+            </div>
+
+            <div class="form-field" id="paymode-field">
+              <label>When would you like to pay?</label>
+              <div class="radio-group">
+                <label class="radio">
+                  <input type="radio" name="paymode" value="postpay" checked />
+                  <span>Pay after work <small>— we'll contact you first</small></span>
+                </label>
+                <label class="radio">
+                  <input type="radio" name="paymode" value="prepay" />
+                  <span>Pay now <small>— get M-Pesa prompt immediately</small></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="fee-box">
+              <div>
+                <span class="fee-label">Total</span>
+                <div class="fee-hint" id="fee-hint">Select a service above</div>
+              </div>
+              <div class="fee-amount" id="fee-amount">KES —</div>
+            </div>
+
+            <button id="submit-btn" type="submit" class="btn btn-primary btn-full">
+              Submit Order
+            </button>
+          </form>
+
+          <div id="status" class="status" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contact Us</h2>
+          <p>Have questions? Reach out anytime.</p>
+        </div>
+        <div class="contact-grid">
+          <a id="whatsapp-contact" href="#" class="contact-card" target="_blank" rel="noopener">
+            <div class="contact-icon">💬</div>
+            <div class="contact-info">
+              <strong>WhatsApp</strong>
+              <span id="whatsapp-number">0740657954</span>
+            </div>
+          </a>
+          <a id="email-contact" href="mailto:" class="contact-card">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-info">
+              <strong>Email</strong>
+              <span id="email-address">hello@solidaritycyber.co.ke</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p id="footer-line">© Solidarity Cyber — Your Documents, Our Priority!</p>
+    </div>
+  </footer>
+
+  <script> ... </script>
+</body>
+</html>
