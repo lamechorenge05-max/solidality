@@ -1,170 +1,630 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Solidarity Cyber — Instant Online Cyber Services</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Solidarity Cyber — fast, reliable & affordable online cyber services in Kenya. M-Pesa payments, instant turnaround." />
+<title>Solidarity Cyber — Instant Online Cyber Services</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2310b981'/><text x='50' y='68' font-size='52' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='white'>S</text></svg>" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  /* ── Admin button — subtle, always visible ─────────────────── */
+  .admin-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--slate-500, #64748b);
+    border: 1px solid var(--slate-200, #e2e8f0);
+    border-radius: var(--radius-sm, 8px);
+    background: #fff;
+    transition: color .15s, border-color .15s, background .15s;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .admin-nav-link:hover {
+    color: var(--slate-900, #0f172a);
+    border-color: var(--slate-400, #94a3b8);
+    background: var(--slate-50, #f8fafc);
+  }
+  .admin-nav-link svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+  @media (max-width: 420px) {
+    .admin-nav-link span { display: none; }
+    .admin-nav-link { padding: 7px 9px; }
+  }
+
+  /* Footer admin link */
+  .admin-footer-link {
+    color: rgba(255,255,255,.35);
+    font-size: 12.5px;
+    text-decoration: none;
+    transition: color .15s;
+  }
+  .admin-footer-link:hover { color: rgba(255,255,255,.9); }
+</style>
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="/" class="brand">
-        <span class="brand-mark">SC</span>
-        <span class="brand-name" id="brand-name">Solidarity Cyber</span>
+
+<!-- ══════════════ NAV ══════════════ -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="brand">
+      <span class="brand-mark">SC</span>
+      <span class="brand-name" id="brand-name">Solidarity Cyber</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#order">Order</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;">
+      <a href="/admin" class="admin-nav-link" title="Admin Login" aria-label="Admin Login">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        <span>Admin</span>
       </a>
-      <nav class="nav-links">
-        <a href="#services">Services</a>
-        <a href="#order">Order</a>
-        <a href="#contact">Contact</a>
-        <a href="#order" class="btn btn-primary btn-sm">Order Now</a>
-      </nav>
+      <a href="#order" class="btn btn-primary btn-sm" style="margin-left:0;">Order Now</a>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-inner">
-          <span class="badge">Instant Online Cyber Services</span>
-          <h1 id="hero-tagline">We offer fast, reliable & affordable online document services.</h1>
-          <p class="hero-sub">
-            Passport photos, KRA returns, TSC services, HELB applications, CV writing, Windows setup, Office installation — all handled professionally.
-          </p>
-          <div class="hero-actions">
-            <a href="#services" class="btn btn-primary">Browse Services</a>
-            <a id="whatsapp-hero" href="#" class="btn btn-ghost" target="_blank" rel="noopener">Chat on WhatsApp</a>
+<main>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container hero-inner">
+    <span class="badge hero-badge">Instant Online Cyber Services</span>
+    <h1 class="hero-title" id="hero-title">We offer fast, reliable &amp; affordable online document services.</h1>
+    <p class="hero-sub">
+      From passport photos and KRA returns to Windows setup and Microsoft Office installation —
+      Solidarity Cyber handles it all, professionally and on time.
+    </p>
+    <div class="hero-actions">
+      <a href="#services" class="btn btn-primary">Browse Services</a>
+      <a id="whatsapp-hero" href="#" class="btn btn-ghost" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+    <div class="hero-trust">
+      <span>✓ Pay before or after</span>
+      <span>✓ Secure M-Pesa</span>
+      <span>✓ Fast • Reliable • Affordable</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SERVICES ══════════════ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <h2>Our Services</h2>
+      <p>Choose what you need. Every service is handled by a professional.</p>
+    </div>
+    <div id="services-loading" class="loading-block">
+      <span class="spinner"></span> Loading services...
+    </div>
+    <div id="services-grid"></div>
+  </div>
+</section>
+
+<!-- ══════════════ ORDER ══════════════ -->
+<section class="section section-alt" id="order">
+  <div class="container">
+    <div class="section-head">
+      <h2>Place Your Order</h2>
+      <p>Tell us what you need. Pay now or after the work is done — your choice.</p>
+    </div>
+
+    <div class="order-card">
+      <form id="order-form" novalidate>
+
+        <div class="form-field">
+          <label for="service">Service</label>
+          <select id="service" required></select>
+          <div class="service-meta" id="service-meta"></div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="name">Full Name</label>
+            <input id="name" type="text" placeholder="e.g. John Doe" autocomplete="name" required maxlength="120" />
           </div>
-          <div class="hero-trust">
-            <span>✓ Pay before or after</span>
-            <span>✓ M-Pesa secure</span>
-            <span>✓ Fast turnaround</span>
+          <div class="form-field">
+            <label for="email">Email <small>(for updates)</small></label>
+            <input id="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="120" />
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Services -->
-    <section class="services-section" id="services">
-      <div class="container">
-        <div class="section-head">
-          <h2>Our Services</h2>
-          <p>Choose what you need, and we'll get started right away.</p>
+        <div class="form-field">
+          <label for="phone">M-Pesa Phone Number</label>
+          <input id="phone" type="tel" placeholder="07XXXXXXXX" autocomplete="tel" required />
         </div>
-        <div id="services-loading" class="loading-block">
-          <span class="spinner"></span> Loading services...
+
+        <div class="form-field">
+          <label for="description">Describe what you need</label>
+          <textarea id="description" rows="4" placeholder="What document do you need? Any specific requirements or details?"
+                    required maxlength="5000"></textarea>
         </div>
-        <div id="services-grid"></div>
-      </div>
-    </section>
 
-    <!-- Order form -->
-    <section class="order-section" id="order">
-      <div class="container">
-        <div class="section-head">
-          <h2>Place Your Order</h2>
-          <p>Tell us what you need. Pay now or after the work is done — your choice.</p>
+        <div class="form-field">
+          <label for="requirements">Additional Requirements <small>(optional)</small></label>
+          <textarea id="requirements" rows="2"
+                    placeholder="Deadline, formatting preferences, special instructions…"
+                    maxlength="2000"></textarea>
         </div>
-        <div class="order-card">
-          <form id="order-form" novalidate>
-            <div class="form-row">
-              <label for="service">Service</label>
-              <select id="service" required></select>
-              <div class="service-meta" id="service-meta"></div>
-            </div>
 
-            <div class="form-grid">
-              <div class="form-field">
-                <label for="name">Full Name</label>
-                <input id="name" type="text" placeholder="e.g. John Doe" autocomplete="name" required maxlength="120" />
+        <div class="form-field" id="paymode-field" role="radiogroup" aria-labelledby="paymode-label" style="display:none;">
+          <div class="field-label" id="paymode-label">When would you like to pay?</div>
+          <div class="radio-group">
+            <label class="radio">
+              <input type="radio" name="paymode" value="postpay" checked />
+              <span>
+                <strong>Pay after work</strong>
+                <small>We contact you first</small>
+              </span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="paymode" value="prepay" />
+              <span>
+                <strong>Pay now</strong>
+                <small>Instant M-Pesa prompt</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="fee-box">
+          <div>
+            <span class="fee-label">Total</span>
+            <div class="fee-hint" id="fee-hint">Select a service above</div>
+          </div>
+          <div class="fee-amount" id="fee-amount">KES —</div>
+        </div>
+
+        <button id="submit-btn" type="submit" class="btn btn-primary btn-full">
+          Submit Order
+        </button>
+      </form>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <h2>Contact Us</h2>
+      <p>Have questions? Reach out anytime.</p>
+    </div>
+    <div class="contact-grid">
+      <a id="whatsapp-contact" href="#" class="contact-card" target="_blank" rel="noopener">
+        <div class="contact-icon">💬</div>
+        <div class="contact-info">
+          <strong>WhatsApp</strong>
+          <span id="whatsapp-number">0740657954</span>
+        </div>
+      </a>
+      <a id="email-contact" href="mailto:" class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-info">
+          <strong>Email</strong>
+          <span id="email-address">Reach us by email</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="footer">
+  <div class="container">
+    <p id="footer-line">© Solidarity Cyber — Your Documents, Our Priority!</p>
+    <p style="margin-top:10px;">
+      <a href="/admin" class="admin-footer-link">Admin Login</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  // ── State ─────────────────────────────────────────────────────
+  const state = {
+    services: [],
+    business: {},
+    selectedService: null,
+    pollTimer: null,
+  };
+
+  // ── Element refs ──────────────────────────────────────────────
+  const $ = id => document.getElementById(id);
+  const servicesGrid    = $('services-grid');
+  const servicesLoading = $('services-loading');
+  const serviceSelect   = $('service');
+  const serviceMeta     = $('service-meta');
+  const paymodeField    = $('paymode-field');
+  const feeAmount       = $('fee-amount');
+  const feeHint         = $('fee-hint');
+  const form            = $('order-form');
+  const submitBtn       = $('submit-btn');
+  const statusEl        = $('status');
+
+  // ── Utilities ─────────────────────────────────────────────────
+  const escapeHtml = str =>
+    String(str ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
+  function setStatus(type, html) {
+    statusEl.className = 'status show ' + type;
+    statusEl.innerHTML = '';
+    requestAnimationFrame(() => { statusEl.innerHTML = html; });
+  }
+
+  function clearStatus() {
+    statusEl.className = 'status';
+    statusEl.innerHTML = '';
+    const retry = document.getElementById('pay-now-retry');
+    if (retry) retry.remove();
+  }
+
+  function setBusy(busy, text) {
+    submitBtn.disabled = !!busy;
+    submitBtn.textContent = text || (busy ? 'Working…' : 'Submit Order');
+    submitBtn.setAttribute('aria-busy', String(!!busy));
+  }
+
+  function clearPolling() {
+    if (state.pollTimer) { clearTimeout(state.pollTimer); state.pollTimer = null; }
+  }
+
+  // ── Business info ─────────────────────────────────────────────
+  function applyBusiness(b) {
+    if (b.name) $('brand-name').textContent = b.name;
+
+    if (b.tagline) {
+      $('hero-title').textContent = b.tagline.charAt(0).toUpperCase() + b.tagline.slice(1) + '.';
+    }
+
+    const rawWa = String(b.whatsapp || '').replace(/\D/g, '');
+    if (rawWa) {
+      const intl = rawWa.startsWith('0') ? '254' + rawWa.slice(1) : rawWa;
+      const url = `https://wa.me/${intl}`;
+      $('whatsapp-hero').href    = url;
+      $('whatsapp-contact').href = url;
+      $('whatsapp-number').textContent = b.whatsapp;
+    }
+
+    if (b.contactEmail) {
+      $('email-contact').href = `mailto:${b.contactEmail}`;
+      $('email-address').textContent = b.contactEmail;
+    } else {
+      $('email-contact').style.display = 'none';
+    }
+
+    $('footer-line').textContent =
+      `© ${new Date().getFullYear()} ${b.name || 'Solidarity Cyber'} — Your Documents, Our Priority!`;
+  }
+
+  // ── Load catalogue ────────────────────────────────────────────
+  async function loadCatalogue() {
+    try {
+      const res = await fetch('/api/services');
+      if (!res.ok) throw new Error('Could not load services.');
+      const data = await res.json();
+      state.services = data.services || [];
+      state.business = data.business || {};
+      applyBusiness(state.business);
+      renderServicesGrid();
+      populateSelect();
+      servicesLoading.style.display = 'none';
+    } catch (err) {
+      servicesLoading.innerHTML =
+        `<span style="color:#dc2626;">⚠ ${escapeHtml(err.message || 'Failed to load services.')}
+         <button type="button" class="btn btn-ghost btn-sm" onclick="location.reload()">Retry</button></span>`;
+    }
+  }
+
+  function groupByCategory(services) {
+    const groups = {};
+    for (const s of services) {
+      const cat = s.category || 'General';
+      (groups[cat] = groups[cat] || []).push(s);
+    }
+    return groups;
+  }
+
+  function sortCategories(cats) {
+    const priority = ['Documents', 'Windows', 'Office'];
+    return [...cats].sort((a, b) => {
+      const ai = priority.indexOf(a);
+      const bi = priority.indexOf(b);
+      if (ai !== -1 || bi !== -1) return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+      return a.localeCompare(b);
+    });
+  }
+
+  function renderServicesGrid() {
+    const groups = groupByCategory(state.services);
+    const cats = sortCategories(Object.keys(groups));
+
+    if (!cats.length) {
+      servicesGrid.innerHTML = '<p style="text-align:center;color:#64748b;">No services available right now.</p>';
+      return;
+    }
+
+    servicesGrid.innerHTML = cats.map(cat => `
+      <div class="service-group">
+        <h3 class="service-group-title">${escapeHtml(cat)}</h3>
+        <div class="service-cards">
+          ${groups[cat].map(s => `
+            <button type="button" class="service-card" data-service-id="${escapeHtml(s.id)}">
+              <div class="service-card-head">
+                <span class="service-name">${escapeHtml(s.name)}</span>
+                <span class="service-price">KES ${escapeHtml(s.price)}</span>
               </div>
-              <div class="form-field">
-                <label for="email">Email <small>(for updates)</small></label>
-                <input id="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="120" />
-              </div>
-            </div>
-
-            <div class="form-field">
-              <label for="phone">M-Pesa Phone Number</label>
-              <input id="phone" type="tel" placeholder="07XXXXXXXX" autocomplete="tel" required />
-            </div>
-
-            <div class="form-field">
-              <label for="description">Describe what you need</label>
-              <textarea id="description" rows="4" placeholder="Give us details: what document, any specific requirements..." required maxlength="5000"></textarea>
-            </div>
-
-            <div class="form-field">
-              <label for="requirements">Additional Requirements <small>(optional)</small></label>
-              <textarea id="requirements" rows="2" placeholder="Deadline, formatting preferences, etc." maxlength="2000"></textarea>
-            </div>
-
-            <div class="form-field" id="paymode-field">
-              <label>When would you like to pay?</label>
-              <div class="radio-group">
-                <label class="radio">
-                  <input type="radio" name="paymode" value="postpay" checked />
-                  <span>Pay after work <small>— we'll contact you first</small></span>
-                </label>
-                <label class="radio">
-                  <input type="radio" name="paymode" value="prepay" />
-                  <span>Pay now <small>— get M-Pesa prompt immediately</small></span>
-                </label>
-              </div>
-            </div>
-
-            <div class="fee-box">
-              <div>
-                <span class="fee-label">Total</span>
-                <div class="fee-hint" id="fee-hint">Select a service above</div>
-              </div>
-              <div class="fee-amount" id="fee-amount">KES —</div>
-            </div>
-
-            <button id="submit-btn" type="submit" class="btn btn-primary btn-full">
-              Submit Order
+              ${s.description ? `<p class="service-desc">${escapeHtml(s.description)}</p>` : ''}
             </button>
-          </form>
-
-          <div id="status" class="status" role="status" aria-live="polite"></div>
+          `).join('')}
         </div>
       </div>
-    </section>
+    `).join('');
 
-    <!-- Contact -->
-    <section class="contact-section" id="contact">
-      <div class="container">
-        <div class="section-head">
-          <h2>Contact Us</h2>
-          <p>Have questions? Reach out anytime.</p>
-        </div>
-        <div class="contact-grid">
-          <a id="whatsapp-contact" href="#" class="contact-card" target="_blank" rel="noopener">
-            <div class="contact-icon">💬</div>
-            <div class="contact-info">
-              <strong>WhatsApp</strong>
-              <span id="whatsapp-number">0740657954</span>
-            </div>
-          </a>
-          <a id="email-contact" href="mailto:" class="contact-card">
-            <div class="contact-icon">✉️</div>
-            <div class="contact-info">
-              <strong>Email</strong>
-              <span id="email-address">hello@solidaritycyber.co.ke</span>
-            </div>
-          </a>
-        </div>
+    servicesGrid.querySelectorAll('.service-card').forEach(card => {
+      card.addEventListener('click', () => selectService(card.getAttribute('data-service-id')));
+    });
+  }
+
+  function populateSelect() {
+    const groups = groupByCategory(state.services);
+    const cats = sortCategories(Object.keys(groups));
+
+    let html = '<option value="">— Choose a service —</option>';
+    for (const cat of cats) {
+      html += `<optgroup label="${escapeHtml(cat)}">`;
+      for (const s of groups[cat]) {
+        html += `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} — KES ${s.price}</option>`;
+      }
+      html += '</optgroup>';
+    }
+    serviceSelect.innerHTML = html;
+
+    serviceSelect.addEventListener('change', () => selectService(serviceSelect.value));
+  }
+
+  // ── Service selection ────────────────────────────────────────
+  function selectService(id) {
+    const svc = state.services.find(s => s.id === id);
+    state.selectedService = svc || null;
+    serviceSelect.value = svc ? id : '';
+
+    if (!svc) {
+      feeAmount.textContent = 'KES —';
+      feeHint.textContent = 'Select a service above';
+      serviceMeta.textContent = '';
+      paymodeField.style.display = 'none';
+      return;
+    }
+
+    feeAmount.textContent = `KES ${svc.price}`;
+    feeHint.textContent = svc.name;
+    serviceMeta.textContent = svc.description || '';
+
+    const hasFixedMode = svc.payMode === 'prepay' || svc.payMode === 'postpay';
+    const allowChoice  = state.business.allowClientChoosePayMode !== false;
+    paymodeField.style.display = (hasFixedMode || !allowChoice) ? 'none' : '';
+
+    $('order').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ── Submit order ─────────────────────────────────────────────
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearStatus();
+    clearPolling();
+
+    if (!state.selectedService) {
+      return setStatus('error', '❌ Please choose a service above first.');
+    }
+
+    const name         = $('name').value.trim();
+    const email        = $('email').value.trim();
+    const phone        = $('phone').value.trim();
+    const description  = $('description').value.trim();
+    const requirements = $('requirements').value.trim();
+
+    if (!name)        return setStatus('error', '❌ Please enter your full name.');
+    if (!phone)       return setStatus('error', '❌ Please enter your M-Pesa phone number.');
+    if (!description) return setStatus('error', '❌ Please describe what you need.');
+
+    let payMode = state.selectedService.payMode;
+    if (payMode !== 'prepay' && payMode !== 'postpay') {
+      const allowChoice = state.business.allowClientChoosePayMode !== false;
+      if (allowChoice) {
+        const sel = form.querySelector('input[name="paymode"]:checked');
+        payMode = sel ? sel.value : 'postpay';
+      } else {
+        payMode = state.business.defaultPayMode || 'postpay';
+      }
+    }
+
+    setBusy(true, 'Submitting order…');
+
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          serviceId: state.selectedService.id,
+          name, email, phone, description, requirements, payMode,
+        }),
+        signal: AbortSignal.timeout(20000),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        setStatus('error', '❌ ' + (data.error || 'Order failed. Please try again.'));
+        setBusy(false);
+        return;
+      }
+
+      if (data.payMode === 'postpay') {
+        showSuccess(
+          'Order Received',
+          data.ref,
+          `<strong>${escapeHtml(state.selectedService.name)}</strong><br>
+           Amount: <strong>KES ${data.price}</strong><br><br>
+           We'll contact you on WhatsApp to confirm details and arrange payment.`
+        );
+      } else if (data.stk) {
+        setStatus('info', `<span class="spinner"></span> ${escapeHtml(data.stk.customerMessage)}`);
+        setBusy(true, 'Waiting for M-Pesa confirmation…');
+        startPolling(data.ref);
+      } else {
+        setStatus('info',
+          `Order created: <strong>${escapeHtml(data.ref)}</strong>.<br>
+           Click <strong>Pay Now</strong> to receive the M-Pesa prompt.`);
+        setBusy(false);
+        showPayNowButton(data.ref);
+      }
+    } catch (err) {
+      const msg = err.name === 'TimeoutError' ? 'Server took too long to respond.' : (err.message || 'Network error.');
+      setStatus('error', '❌ ' + escapeHtml(msg));
+      setBusy(false);
+    }
+  });
+
+  // ── Polling ──────────────────────────────────────────────────
+  function startPolling(ref) {
+    const started = Date.now();
+    const TIMEOUT = 150_000;
+    let consecutiveFailures = 0;
+    clearPolling();
+
+    async function tick() {
+      try {
+        const res = await fetch(`/api/orders/${encodeURIComponent(ref)}`);
+        if (!res.ok) throw new Error('status check failed');
+        const data = await res.json();
+        consecutiveFailures = 0;
+
+        if (data.paymentStatus === 'paid') {
+          showSuccess(
+            'Payment Received',
+            ref,
+            `<strong>${escapeHtml(data.serviceName)}</strong><br>
+             ${data.mpesaReceipt
+               ? `M-Pesa receipt: <strong>${escapeHtml(data.mpesaReceipt)}</strong>`
+               : 'Payment confirmed.'}<br><br>
+             We'll email you once your order is complete.`
+          );
+          return;
+        }
+
+        if (data.paymentStatus === 'failed') {
+          setStatus('error',
+            `❌ Payment failed or cancelled.<br>
+             <small style="opacity:.75;">You can retry below or contact us on WhatsApp.</small>`);
+          setBusy(false);
+          showPayNowButton(ref);
+          return;
+        }
+      } catch (_) {
+        consecutiveFailures++;
+        if (consecutiveFailures >= 5) {
+          setStatus('error',
+            `⚠ Lost connection to the server. Please refresh the page and check your M-Pesa messages.`);
+          setBusy(false);
+          return;
+        }
+      }
+
+      if (Date.now() - started > TIMEOUT) {
+        setStatus('error',
+          `⏱ No confirmation received from M-Pesa.<br>
+           <small style="opacity:.75;">If you were charged, contact us with your phone number and payment time.</small>`);
+        setBusy(false);
+        showPayNowButton(ref);
+        return;
+      }
+
+      state.pollTimer = setTimeout(tick, 3000);
+    }
+
+    state.pollTimer = setTimeout(tick, 3000);
+  }
+
+  // ── Pay Now / retry STK ──────────────────────────────────────
+  function showPayNowButton(ref) {
+    if (document.getElementById('pay-now-retry')) return;
+    const btn = document.createElement('button');
+    btn.id = 'pay-now-retry';
+    btn.type = 'button';
+    btn.className = 'btn btn-primary btn-full';
+    btn.style.marginTop = '14px';
+    btn.textContent = 'Pay Now via M-Pesa';
+    btn.addEventListener('click', () => retryPay(ref));
+    statusEl.insertAdjacentElement('afterend', btn);
+  }
+
+  async function retryPay(ref) {
+    const btn = document.getElementById('pay-now-retry');
+    if (btn) btn.disabled = true;
+    setStatus('info', '<span class="spinner"></span> Sending M-Pesa prompt…');
+
+    try {
+      const res = await fetch(`/api/orders/${encodeURIComponent(ref)}/pay`, { method: 'POST' });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatus('error', '❌ ' + escapeHtml(data.error || 'Could not send prompt.'));
+        if (btn) btn.disabled = false;
+        return;
+      }
+      setStatus('info', `<span class="spinner"></span> ${escapeHtml(data.customerMessage)}`);
+      setBusy(true, 'Waiting for M-Pesa confirmation…');
+      startPolling(ref);
+    } catch (err) {
+      setStatus('error', '❌ ' + escapeHtml(err.message || 'Network error.'));
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  // ── Success screen ───────────────────────────────────────────
+  function showSuccess(title, ref, messageHtml) {
+    clearPolling();
+    form.style.display = 'none';
+    clearStatus();
+
+    statusEl.className = 'status show success';
+    statusEl.innerHTML = `
+      <div class="success-block">
+        <div class="success-icon">✓</div>
+        <h2>${escapeHtml(title)}</h2>
+        <div class="success-ref">Order <strong>${escapeHtml(ref)}</strong></div>
+        <p class="success-message">${messageHtml}</p>
+        <button type="button" class="btn btn-ghost" onclick="location.reload()">
+          Place another order
+        </button>
       </div>
-    </section>
-  </main>
+    `;
+    submitBtn.disabled = true;
+    $('order').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
-  <footer class="footer">
-    <div class="container">
-      <p id="footer-line">© Solidarity Cyber — Your Documents, Our Priority!</p>
-    </div>
-  </footer>
+  // ── Boot ─────────────────────────────────────────────────────
+  loadCatalogue();
+})();
+</script>
 
-  <script> ... </script>
 </body>
 </html>
