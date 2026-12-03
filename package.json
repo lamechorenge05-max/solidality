@@ -1,0 +1,23 @@
+{
+  "name": "solidarity-cyber",
+  "version": "1.0.0",
+  "description": "Solidarity Cyber — instant online cyber services with M-Pesa STK Push, Brevo email, MongoDB",
+  "private": true,
+  "main": "server.js",
+  "license": "MIT",
+  "author": "Solidarity Cyber",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "lint": "node --check server.js && node --check db.js && node --check mpesa.js && node --check mailer.js && node --check routes-public.js && node --check routes-admin.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "mongoose": "^8.9.5"
+  }
+}
