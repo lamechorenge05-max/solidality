@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin — Solidarity Cyber</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2310b981'/><text x='50' y='68' font-size='52' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='white'>A</text></svg>" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ══════════════ LOGIN ══════════════ -->
+<div id="login-screen" class="admin-login">
+  <div class="login-card">
+    <div class="admin-logo" style="border:none;padding:0 0 16px;margin:0;">
+      <div class="admin-logo-mark">SC</div>
+      <div class="admin-logo-text">
+        Solidarity Cyber
+        <small>Admin</small>
+      </div>
+    </div>
+    <h1>Sign in</h1>
+    <p class="login-sub">Enter your admin password to continue.</p>
+    <form id="login-form" novalidate>
+      <div class="form-field">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required />
+      </div>
+      <button class="btn btn-primary btn-full" type="submit" id="login-btn">Sign In</button>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════ APP ══════════════ -->
+<div id="admin-shell" class="admin-shell" style="display:none;">
+
+  <aside class="admin-sidebar">
+    <div class="admin-logo">
+      <div class="admin-logo-mark">SC</div>
+      <div class="admin-logo-text">
+        Solidarity Cyber
+        <small>Admin</small>
+      </div>
+    </div>
+
+    <button class="tab-btn active" data-tab="dashboard">📊 Dashboard</button>
+    <button class="tab-btn"        data-tab="orders">📦 Orders</button>
+    <button class="tab-btn"        data-tab="services">🛠 Services</button>
+    <button class="tab-btn"        data-tab="settings">⚙️ Settings</button>
+    <button class="tab-btn"        data-tab="emails">✉️ Email Log</button>
+    <button class="tab-btn" id="logout-btn" style="margin-top:auto;color:rgba(255,255,255,.5);">🚪 Logout</button>
+  </aside>
+
+  <main class="admin-main">
+
+    <!-- ── DASHBOARD ─────────────────────────── -->
+    <section data-tab-content="dashboard">
+      <div class="admin-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Overview of your business at a glance.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="refresh-dashboard">↻ Refresh</button>
+      </div>
+
+      <div class="stat-grid" id="stats-grid">
+        <div class="stat-card"><div class="stat-label">Loading…</div><div class="stat-value">—</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Recent Orders</h2></div>
+        <div class="panel-body" style="padding:0;">
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead><tr>
+                <th>Ref</th><th>Client</th><th>Service</th><th>Price</th>
+                <th>Payment</th><th>Status</th><th>Created</th>
+              </tr></thead>
+              <tbody id="recent-orders-body"><tr><td colspan="7" class="empty-state">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ORDERS ────────────────────────────── -->
+    <section data-tab-content="orders" style="display:none;">
+      <div class="admin-header">
+        <div>
+          <h1>Orders</h1>
+          <p>View, update, and complete customer orders.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="refresh-orders">↻ Refresh</button>
+      </div>
+
+      <div class="panel">
+        <div class="filter-bar">
+          <select id="filter-status">
+            <option value="">All statuses</option>
+            <option value="new">New</option>
+            <option value="in_progress">In Progress</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <select id="filter-payment">
+            <option value="">All payments</option>
+            <option value="pending">Pending</option>
+            <option value="paid">Paid</option>
+            <option value="failed">Failed</option>
+            <option value="expired">Expired</option>
+            <option value="refunded">Refunded</option>
+          </select>
+          <input id="filter-q" type="search" placeholder="Search ref, name, phone, service…" />
+        </div>
+
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr>
+              <th>Ref</th><th>Client</th><th>Service</th><th>Price</th>
+              <th>Payment</th><th>Status</th><th>Created</th><th></th>
+            </tr></thead>
+            <tbody id="orders-body"><tr><td colspan="8" class="empty-state">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SERVICES ──────────────────────────── -->
+    <section data-tab-content="services" style="display:none;">
+      <div class="admin-header">
+        <div>
+          <h1>Services</h1>
+          <p>Manage your catalogue. Prices, categories, pay modes.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" id="add-service-btn">+ Add Service</button>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr>
+              <th>Name</th><th>Category</th><th>Price</th>
+              <th>Pay Mode</th><th>Active</th><th></th>
+            </tr></thead>
+            <tbody id="services-body"><tr><td colspan="6" class="empty-state">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SETTINGS ──────────────────────────── -->
+    <section data-tab-content="settings" style="display:none;">
+      <div class="admin-header">
+        <div>
+          <h1>Settings</h1>
+          <p>Business details, payment defaults, and email templates.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" id="save-settings-btn">Save Changes</button>
+      </div>
+
+      <form id="settings-form">
+
+        <div class="panel">
+          <div class="panel-head"><h2>Business</h2></div>
+          <div class="panel-body">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="s-businessName">Business Name</label>
+                <input id="s-businessName" type="text" maxlength="80" />
+              </div>
+              <div class="form-field">
+                <label for="s-whatsapp">WhatsApp Number</label>
+                <input id="s-whatsapp" type="tel" maxlength="40" />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="s-tagline">Tagline</label>
+              <input id="s-tagline" type="text" maxlength="200" />
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="s-contactEmail">Contact Email <small>(public)</small></label>
+                <input id="s-contactEmail" type="email" maxlength="120" />
+              </div>
+              <div class="form-field">
+                <label for="s-adminEmails">Admin Emails <small>(new orders, comma-separated)</small></label>
+                <input id="s-adminEmails" type="text" placeholder="admin@domain.com, owner@domain.com" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Payment Defaults</h2></div>
+          <div class="panel-body">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="s-defaultPayMode">Default Pay Mode</label>
+                <select id="s-defaultPayMode">
+                  <option value="postpay">Pay after work (postpay)</option>
+                  <option value="prepay">Pay before (prepay)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Client Can Choose?</label>
+                <label class="switch" style="padding-top:8px;">
+                  <input type="checkbox" id="s-allowClientChoosePayMode" />
+                  <span class="switch-track"></span>
+                  <span>Show pay-mode radios to client</span>
+                </label>
+              </div>
+            </div>
+            <p class="hint">
+              Per-service overrides win over the default. If you disable client choice,
+              the default is used everywhere unless a service has its own pay mode set.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Brevo Sender</h2></div>
+          <div class="panel-body">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="s-brevoSenderEmail">Sender Email <small>(overrides env)</small></label>
+                <input id="s-brevoSenderEmail" type="email" maxlength="120" placeholder="Leave blank to use env" />
+              </div>
+              <div class="form-field">
+                <label for="s-brevoSenderName">Sender Name</label>
+                <input id="s-brevoSenderName" type="text" maxlength="80" placeholder="Solidarity Cyber" />
+              </div>
+            </div>
+            <p class="hint">The email must be verified in Brevo → Senders or all sends will fail.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Email Templates</h2></div>
+          <div class="panel-body">
+            <p class="hint" style="margin-bottom:16px;">
+              Tokens available in every template:
+              <code>{{ref}}</code> <code>{{service}}</code> <code>{{price}}</code>
+              <code>{{payMode}}</code> <code>{{client_name}}</code> <code>{{client_email}}</code>
+              <code>{{client_phone}}</code> <code>{{description}}</code> <code>{{requirements}}</code>
+              <code>{{receipt}}</code> <code>{{adminNotes}}</code>
+            </p>
+
+            <div class="form-field">
+              <label for="s-emailNewOrderSubject">New Order → Admin (subject)</label>
+              <input id="s-emailNewOrderSubject" type="text" />
+            </div>
+            <div class="form-field">
+              <label for="s-emailNewOrderBody">New Order → Admin (body HTML)</label>
+              <textarea id="s-emailNewOrderBody" class="tpl-editor" rows="8"></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="s-emailClientReceivedSubject">Order Received → Client (subject)</label>
+              <input id="s-emailClientReceivedSubject" type="text" />
+            </div>
+            <div class="form-field">
+              <label for="s-emailClientReceivedBody">Order Received → Client (body HTML)</label>
+              <textarea id="s-emailClientReceivedBody" class="tpl-editor" rows="6"></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="s-emailClientPaidSubject">Payment Confirmed → Client (subject)</label>
+              <input id="s-emailClientPaidSubject" type="text" />
+            </div>
+            <div class="form-field">
+              <label for="s-emailClientPaidBody">Payment Confirmed → Client (body HTML)</label>
+              <textarea id="s-emailClientPaidBody" class="tpl-editor" rows="6"></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="s-emailClientCompletedSubject">Order Completed → Client (subject)</label>
+              <input id="s-emailClientCompletedSubject" type="text" />
+            </div>
+            <div class="form-field">
+              <label for="s-emailClientCompletedBody">Order Completed → Client (body HTML)</label>
+              <textarea id="s-emailClientCompletedBody" class="tpl-editor" rows="6"></textarea>
+            </div>
+          </div>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- ── EMAIL LOG ─────────────────────────── -->
+    <section data-tab-content="emails" style="display:none;">
+      <div class="admin-header">
+        <div>
+          <h1>Email Log</h1>
+          <p>Every send attempt, successful or failed.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="refresh-emails">↻ Refresh</button>
+      </div>
+
+      <div class="panel">
+        <div class="filter-bar">
+          <select id="filter-email-status">
+            <option value="">All</option>
+            <option value="sent">Sent</option>
+            <option value="failed">Failed</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr>
+              <th>To</th><th>Subject</th><th>Type</th><th>Status</th><th>Error</th><th>Sent</th>
+            </tr></thead>
+            <tbody id="emails-body"><tr><td colspan="6" class="empty-state">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast" class="toast"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ═══════════════════════════════════════════════════════════
+  //  STATE + UTILITIES
+  // ═══════════════════════════════════════════════════════════
+  const $ = id => document.getElementById(id);
+  const state = {
+    token: localStorage.getItem('sc_admin_token') || '',
+    tab: 'dashboard',
+    orders: [],
+    services: [],
+    settings: null,
+    dashboard: null,
+  };
+
+  const escape = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+
+  const fmtDate = d => d ? new Date(d).toLocaleString('en-KE', {
+    day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'
+  }) : '—';
+
+  let toastTimer;
+  function toast(msg, type = '') {
+    const el = $('toast');
+    el.textContent = msg;
+    el.className = 'toast show ' + type;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.className = 'toast ' + type; }, 3200);
+  }
+
+  async function api(path, opts = {}) {
+    const res = await fetch('/api/admin' + path, {
+      ...opts,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(state.token ? { Authorization: 'Bearer ' + state.token } : {}),
+        ...(opts.headers || {}),
+      },
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) {
+      logout();
+      throw new Error('Session expired. Please sign in again.');
+    }
+    if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+    return data;
+  }
+
+  // ── Modal ──────────────────────────────────────────────────
+  function openModal(title, buildBody, buildFoot) {
+    const root = $('modal-root');
+    const backdrop = document.createElement('div');
+    backdrop.className = 'modal-backdrop';
+    backdrop.innerHTML = `
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-head">
+          <h3>${escape(title)}</h3>
+          <button class="modal-close" type="button" aria-label="Close">×</button>
+        </div>
+        <div class="modal-body"></div>
+        <div class="modal-foot"></div>
+      </div>`;
+    root.appendChild(backdrop);
+
+    const modal = backdrop.querySelector('.modal');
+    const body  = modal.querySelector('.modal-body');
+    const foot  = modal.querySelector('.modal-foot');
+
+    const close = () => backdrop.remove();
+    backdrop.querySelector('.modal-close').onclick = close;
+    backdrop.addEventListener('click', e => { if (e.target === backdrop) close(); });
+
+    buildBody(body);
+    buildFoot(foot, close);
+    return { close, body };
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  //  AUTH
+  // ═══════════════════════════════════════════════════════════
+  function showLogin() {
+    $('login-screen').style.display = '';
+    $('admin-shell').style.display = 'none';
+  }
+  function showApp() {
+    $('login-screen').style.display = 'none';
+    $('admin-shell').style.display = '';
+  }
+  function logout() {
+    state.token = '';
+    localStorage.removeItem('sc_admin_token');
+    showLogin();
+  }
+
+  $('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const password = $('password').value;
+    const btn = $('login-btn');
+    btn.disabled = true; btn.textContent = 'Signing in…';
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Login failed');
+      state.token = data.token;
+      localStorage.setItem('sc_admin_token', data.token);
+      $('password').value = '';
+      showApp();
+      switchTab('dashboard');
+      toast('Welcome back', 'success');
+    } catch (err) {
+      toast(err.message, 'error');
+      $('password').select();
+    } finally {
+      btn.disabled = false; btn.textContent = 'Sign In';
+    }
+  });
+
+  $('logout-btn').addEventListener('click', () => {
+    if (confirm('Sign out?')) logout();
+  });
+
+  // ═══════════════════════════════════════════════════════════
+  //  TAB NAVIGATION
+  // ═══════════════════════════════════════════════════════════
+  document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  function switchTab(tab) {
+    state.tab = tab;
+    document.querySelectorAll('.tab-btn[data-tab]').forEach(b => {
+      b.classList.toggle('active', b.dataset.tab === tab);
+    });
+    document.querySelectorAll('[data-tab-content]').forEach(s => {
+      s.style.display = s.dataset.tabContent === tab ? '' : 'none';
+    });
+
+    if (tab === 'dashboard') loadDashboard();
+    if (tab === 'orders')    loadOrders();
+    if (tab === 'services')  loadServices();
+    if (tab === 'settings')  loadSettings();
+    if (tab === 'emails')    loadEmails();
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  //  DASHBOARD
+  // ═══════════════════════════════════════════════════════════
+  $('refresh-dashboard').addEventListener('click', loadDashboard);
+
+  async function loadDashboard() {
+    try {
+      const data = await api('/stats');
+      state.dashboard = data;
+      renderStats(data);
+      renderRecentOrders(data.recentOrders || []);
+    } catch (err) {
+      toast(err.message, 'error');
+    }
+  }
+
+  function renderStats(d) {
+    const cards = [
+      { label: 'Total Orders',  value: d.orders.total },
+      { label: 'New',           value: d.orders.new },
+      { label: 'In Progress',   value: d.orders.in_progress },
+      { label: 'Revenue (KES)', value: d.payments.revenue.toLocaleString(), green: true },
+    ];
+    $('stats-grid').innerHTML = cards.map(c => `
+      <div class="stat-card">
+        <div class="stat-label">${escape(c.label)}</div>
+        <div class="stat-value${c.green ? ' green' : ''}">${escape(String(c.value))}</div>
+      </div>`).join('');
+  }
+
+  function renderRecentOrders(orders) {
+    const tbody = $('recent-orders-body');
+    if (!orders.length) {
+      tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No orders yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = orders.map(o => `
+      <tr>
+        <td class="col-ref">${escape(o.ref)}</td>
+        <td>${escape(o.client?.name || '—')}</td>
+        <td>${escape(o.serviceName)}</td>
+        <td>KES ${escape(String(o.price))}</td>
+        <td><span class="tag tag-${escape(o.paymentStatus)}">${escape(o.paymentStatus)}</span></td>
+        <td><span class="tag tag-${escape(o.orderStatus)}">${escape(o.orderStatus)}</span></td>
+        <td>${escape(fmtDate(o.createdAt))}</td>
+      </tr>`).join('');
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  //  ORDERS
+  // ═══════════════════════════════════════════════════════════
+  $('refresh-orders').addEventListener('click', loadOrders);
+  ['filter-status', 'filter-payment'].forEach(id => $(id).addEventListener('change', loadOrders));
+  let searchDebounce;
+  $('filter-q').addEventListener('input', () => {
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(loadOrders, 350);
+  });
+
+  async function loadOrders() {
+    const params = new URLSearchParams();
+    if ($('filter-status').value)  params.set('status',  $('filter-status').value);
+    if ($('filter-payment').value) params.set('payment', $('filter-payment').value);
+    if ($('filter-q').value.trim())params.set('q',       $('filter-q').value.trim());
+
+    try {
+      const data = await api('/orders?' + params.toString());
+      state.orders = data.orders;
+      renderOrders(data.orders);
+    } catch (err) {
+      toast(err.message, 'error');
+    }
+  }
+
+  function renderOrders(orders) {
+    const tbody = $('orders-body');
+    if (!orders.length) {
+      tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No matching orders.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = orders.map(o => `
+      <tr>
+        <td class="col-ref">${escape(o.ref)}</td>
+        <td>
+          ${escape(o.client?.name || '—')}<br>
+          <small style="color:#64748b;">${escape(o.client?.phone || '')}</small>
+        </td>
+        <td>${escape(o.serviceName)}</td>
+        <td>KES ${escape(String(o.price))}</td>
+        <td><span class="tag tag-${escape(o.paymentStatus)}">${escape(o.paymentStatus)}</span></td>
+        <td><span class="tag tag-${escape(o.orderStatus)}">${escape(o.orderStatus)}</span></td>
+        <td><small>${escape(fmtDate(o.createdAt))}</small></td>
+        <td class="col-actions">
+          <button class="btn btn-ghost" data-view="${escape(o._id)}">View</button>
+        </td>
+      </tr>`).join('');
+
+    tbody.querySelectorAll('[data-view]').forEach(btn => {
+      btn.onclick = () => openOrderDetail(btn.dataset.view);
+    });
+  }
+
+  async function openOrderDetail(id) {
+    try {
+      const order = await api('/orders/' + id);
+
+      openModal(`Order ${order.ref}`, (body) => {
+        body.innerHTML = `
+          <div style="display:grid;gap:16px;">
+
+            <div>
+              <div class="stat-label">Client</div>
+              <div><strong>${escape(order.client.name)}</strong></div>
+              <div style="color:#475569;font-size:14px;">
+                ${escape(order.client.email || '—')}<br>
+                ${escape(order.client.phone)}
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div>
+                <div class="stat-label">Service</div>
+                <div>${escape(order.serviceName)}</div>
+              </div>
+              <div>
+                <div class="stat-label">Price</div>
+                <div>KES ${escape(String(order.price))}</div>
+              </div>
+              <div>
+                <div class="stat-label">Payment</div>
+                <div><span class="tag tag-${escape(order.paymentStatus)}">${escape(order.paymentStatus)}</span></div>
+              </div>
+              <div>
+                <div class="stat-label">Status</div>
+                <div><span class="tag tag-${escape(order.orderStatus)}">${escape(order.orderStatus)}</span></div>
+              </div>
+            </div>
+
+            ${order.mpesaReceipt ? `
+              <div>
+                <div class="stat-label">M-Pesa Receipt</div>
+                <div style="font-family:monospace;">${escape(order.mpesaReceipt)}</div>
+                ${order.amountPaid ? `<div style="color:#475569;font-size:13px;">Paid: KES ${escape(String(order.amountPaid))}</div>` : ''}
+              </div>` : ''}
+
+            <div>
+              <div class="stat-label">Description</div>
+              <div style="background:#f8fafc;padding:10px 12px;border-radius:8px;font-size:14px;white-space:pre-wrap;">${escape(order.description)}</div>
+            </div>
+
+            ${order.requirements ? `
+              <div>
+                <div class="stat-label">Requirements</div>
+                <div style="background:#f8fafc;padding:10px 12px;border-radius:8px;font-size:14px;white-space:pre-wrap;">${escape(order.requirements)}</div>
+              </div>` : ''}
+
+            <div class="form-field">
+              <label>Order Status</label>
+              <select id="detail-status">
+                ${['new','in_progress','completed','cancelled'].map(s =>
+                  `<option value="${s}" ${order.orderStatus === s ? 'selected' : ''}>${s.replace('_',' ')}</option>`
+                ).join('')}
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label>Admin Notes <small>(shown to client on completion)</small></label>
+              <textarea id="detail-notes" rows="3" maxlength="5000">${escape(order.adminNotes || '')}</textarea>
+            </div>
+
+            <div>
+              <div class="stat-label">History</div>
+              <div style="font-size:12.5px;color:#475569;line-height:1.7;">
+                ${(order.history || []).slice().reverse().map(h => `
+                  <div>${escape(fmtDate(h.at))} — <strong>${escape(h.action)}</strong>${h.note ? `: ${escape(h.note)}` : ''}</div>
+                `).join('') || '<em>No history</em>'}
+              </div>
+            </div>
+          </div>
+        `;
+      }, (foot, close) => {
+        foot.innerHTML = `
+          <button class="btn btn-ghost btn-sm" id="detail-delete">Delete</button>
+          <button class="btn btn-ghost btn-sm" id="detail-email">Email Client</button>
+          <button class="btn btn-ghost btn-sm" id="detail-save">Save</button>
+          ${order.orderStatus !== 'completed' ? `<button class="btn btn-primary btn-sm" id="detail-complete">Mark Complete</button>` : ''}
+          <button class="btn btn-ghost btn-sm" id="detail-close">Close</button>
+        `;
+        foot.querySelector('#detail-close').onclick = close;
+
+        foot.querySelector('#detail-save').onclick = async () => {
+          try {
+            const patch = {
+              orderStatus: $('detail-status').value,
+              adminNotes:  $('detail-notes').value,
+            };
+            await api('/orders/' + order._id, { method: 'PATCH', body: JSON.stringify(patch) });
+            toast('Order updated', 'success');
+            close();
+            loadOrders();
+          } catch (err) { toast(err.message, 'error'); }
+        };
+
+        if (foot.querySelector('#detail-complete')) {
+          foot.querySelector('#detail-complete').onclick = async () => {
+            if (!confirm('Mark this order complete? A completion email will be sent to the client.')) return;
+            try {
+              await api('/orders/' + order._id + '/complete', {
+                method: 'POST',
+                body: JSON.stringify({ adminNotes: $('detail-notes').value }),
+              });
+              toast('Order completed — client notified', 'success');
+              close();
+              loadOrders();
+            } catch (err) { toast(err.message, 'error'); }
+          };
+        }
+
+        foot.querySelector('#detail-email').onclick = () => {
+          close();
+          openCustomEmail({
+            to: order.client.email || '',
+            orderId: order._id,
+            subject: `Update on your order ${order.ref}`,
+          });
+        };
+
+        foot.querySelector('#detail-delete').onclick = async () => {
+          if (!confirm(`Delete order ${order.ref}? This cannot be undone.`)) return;
+          try {
+            await api('/orders/' + order._id, { method: 'DELETE' });
+            toast('Order deleted', 'success');
+            close();
+            loadOrders();
+          } catch (err) { toast(err.message, 'error'); }
+        };
+      });
+    } catch (err) { toast(err.message, 'error'); }
+  }
+
+  // ── Custom email modal ───────────────────────────────────────
+  function openCustomEmail(defaults = {}) {
+    openModal('Send Email', (body) => {
+      body.innerHTML = `
+        <div class="form-field">
+          <label>To</label>
+          <input id="ce-to" type="email" value="${escape(defaults.to || '')}" />
+        </div>
+        <div class="form-field">
+          <label>Subject</label>
+          <input id="ce-subject" type="text" value="${escape(defaults.subject || '')}" />
+        </div>
+        <div class="form-field">
+          <label>Message (HTML allowed)</label>
+          <textarea id="ce-body" class="tpl-editor" rows="8" placeholder="<p>Hello…</p>"></textarea>
+        </div>
+      `;
+    }, (foot, close) => {
+      foot.innerHTML = `
+        <button class="btn btn-ghost btn-sm" id="ce-cancel">Cancel</button>
+        <button class="btn btn-primary btn-sm" id="ce-send">Send</button>
+      `;
+      foot.querySelector('#ce-cancel').onclick = close;
+      foot.querySelector('#ce-send').onclick = async () => {
+        const payload = {
+          to: $('ce-to').value.trim(),
+          subject: $('ce-subject').value.trim(),
+          body: $('ce-body').value.trim(),
+          orderId: defaults.orderId,
+        };
+        if (!payload.to || !payload.subject || !payload.body) {
+          return toast('Fill in all fields', 'error');
+        }
+        try {
+          await api('/email', { method: 'POST', body: JSON.stringify(payload) });
+          toast('Email sent', 'success');
+          close();
+        } catch (err) { toast(err.message, 'error'); }
+      };
+    });
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  //  SERVICES
+  // ═══════════════════════════════════════════════════════════
+  $('add-service-btn').addEventListener('click', () => openServiceForm());
+
+  async function loadServices() {
+    try {
+      const services = await api('/services');
+      state.services = services;
+      renderServices(services);
+    } catch (err) { toast(err.message, 'error'); }
+  }
+
+  function renderServices(services) {
+    const tbody = $('services-body');
+    if (!services.length) {
+      tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No services yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = services.map(s => `
+      <tr>
+        <td><strong>${escape(s.name)}</strong>${s.description ? `<br><small style="color:#64748b;">${escape(s.description)}</small>` : ''}</td>
+        <td>${escape(s.category)}</td>
+        <td>KES ${escape(String(s.price))}</td>
+        <td>${escape(s.payMode)}</td>
+        <td>${s.active ? '<span class="tag tag-paid">Active</span>' : '<span class="tag tag-cancelled">Inactive</span>'}</td>
+        <td class="col-actions">
+          <button class="btn btn-ghost" data-edit="${escape(s._id)}">Edit</button>
+          <button class="btn btn-danger" data-del="${escape(s._id)}">Delete</button>
+        </td>
+      </tr>`).join('');
+
+    tbody.querySelectorAll('[data-edit]').forEach(b => {
+      b.onclick = () => {
+        const svc = state.services.find(x => x._id === b.dataset.edit);
+        if (svc) openServiceForm(svc);
+      };
+    });
+    tbody.querySelectorAll('[data-del]').forEach(b => {
+      b.onclick = async () => {
+        const svc = state.services.find(x => x._id === b.dataset.del);
+        if (!svc) return;
+        if (!confirm(`Delete service "${svc.name}"?`)) return;
+        try {
+          await api('/services/' + svc._id, { method: 'DELETE' });
+          toast('Service deleted', 'success');
+          loadServices();
+        } catch (err) { toast(err.message, 'error'); }
+      };
+    });
+  }
+
+  function openServiceForm(svc = null) {
+    const editing = !!svc;
+    openModal(editing ? 'Edit Service' : 'Add Service', (body) => {
+      body.innerHTML = `
+        <div class="form-field">
+          <label>Name</label>
+          <input id="sv-name" type="text" maxlength="120" value="${escape(svc?.name || '')}" />
+        </div>
+        <div class="form-field">
+          <label>Category</label>
+          <input id="sv-category" type="text" maxlength="60" value="${escape(svc?.category || 'General')}" />
+        </div>
+        <div class="form-field">
+          <label>Description (optional)</label>
+          <textarea id="sv-desc" rows="2" maxlength="500">${escape(svc?.description || '')}</textarea>
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Price (KES)</label>
+            <input id="sv-price" type="number" min="0" step="1" value="${escape(String(svc?.price ?? 0))}" />
+          </div>
+          <div class="form-field">
+            <label>Pay Mode</label>
+            <select id="sv-payMode">
+              <option value="default" ${(svc?.payMode || 'default') === 'default' ? 'selected' : ''}>Use default</option>
+              <option value="prepay"  ${svc?.payMode === 'prepay'  ? 'selected' : ''}>Pay before (prepay)</option>
+              <option value="postpay" ${svc?.payMode === 'postpay' ? 'selected' : ''}>Pay after (postpay)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Order <small>(lower = shown first)</small></label>
+          <input id="sv-order" type="number" step="1" value="${escape(String(svc?.order ?? 0))}" />
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="sv-active" ${svc?.active !== false ? 'checked' : ''} />
+          <span class="switch-track"></span>
+          <span>Active (visible to clients)</span>
+        </label>
+      `;
+    }, (foot, close) => {
+      foot.innerHTML = `
+        <button class="btn btn-ghost btn-sm" id="sv-cancel">Cancel</button>
+        <button class="btn btn-primary btn-sm" id="sv-save">${editing ? 'Save Changes' : 'Create'}</button>
+      `;
+      foot.querySelector('#sv-cancel').onclick = close;
+      foot.querySelector('#sv-save').onclick = async () => {
+        const payload = {
+          name:        $('sv-name').value.trim(),
+          category:    $('sv-category').value.trim(),
+          description: $('sv-desc').value.trim(),
+          price:       Number($('sv-price').value),
+          payMode:     $('sv-payMode').value,
+          order:       Number($('sv-order').value),
+          active:      $('sv-active').checked,
+        };
+        if (!payload.name) return toast('Name is required', 'error');
+        try {
+          if (editing) {
+            await api('/services/' + svc._id, { method: 'PATCH', body: JSON.stringify(payload) });
+            toast('Service updated', 'success');
+          } else {
+            await api('/services', { method: 'POST', body: JSON.stringify(payload) });
+            toast('Service created', 'success');
+          }
+          close();
+          loadServices();
+        } catch (err) { toast(err.message, 'error'); }
+      };
+    });
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  //  SETTINGS
+  // ═══════════════════════════════════════════════════════════
+  async function loadSettings() {
+    try {
+      const s = await api('/settings');
+      state.settings = s;
+      populateSettingsForm(s);
+    } catch (err) { toast(err.message, 'error'); }
+  }
+
+  function populateSettingsForm(s) {
+    $('s-businessName').value  = s.businessName || '';
+    $('s-tagline').value       = s.tagline || '';
+    $('s-whatsapp').value      = s.whatsapp || '';
+    $('s-contactEmail').value  = s.contactEmail || '';
+    $('s-adminEmails').value   = (s.adminEmails || []).join(', ');
+    $('s-defaultPayMode').value = s.defaultPayMode || 'postpay';
+    $('s-allowClientChoosePayMode').checked = s.allowClientChoosePayMode !== false;
+    $('s-brevoSenderEmail').value = s.brevoSenderEmail || '';
+    $('s-brevoSenderName').value  = s.brevoSenderName || '';
+
+    $('s-emailNewOrderSubject').value       = s.emailNewOrderSubject || '';
+    $('s-emailNewOrderBody').value          = s.emailNewOrderBody || '';
+    $('s-emailClientReceivedSubject').value = s.emailClientReceivedSubject || '';
+    $('s-emailClientReceivedBody').value    = s.emailClientReceivedBody || '';
+    $('s-emailClientPaidSubject').value     = s.emailClientPaidSubject || '';
+    $('s-emailClientPaidBody').value        = s.emailClientPaidBody || '';
+    $('s-emailClientCompletedSubject').value = s.emailClientCompletedSubject || '';
+    $('s-emailClientCompletedBody').value    = s.emailClientCompletedBody || '';
+  }
+
+  $('save-settings-btn').addEventListener('click', async () => {
+    const btn = $('save-settings-btn');
+    btn.disabled = true; btn.textContent = 'Saving…';
+    try {
+      const payload = {
+        businessName:  $('s-businessName').value.trim(),
+        tagline:       $('s-tagline').value.trim(),
+        whatsapp:      $('s-whatsapp').value.trim(),
+        contactEmail:  $('s-contactEmail').value.trim(),
+        adminEmails:   $('s-adminEmails').value.split(',').map(x => x.trim()).filter(Boolean),
+        defaultPayMode: $('s-defaultPayMode').value,
+        allowClientChoosePayMode: $('s-allowClientChoosePayMode').checked,
+        brevoSenderEmail: $('s-brevoSenderEmail').value.trim(),
+        brevoSenderName:  $('s-brevoSenderName').value.trim(),
+
+        emailNewOrderSubject:       $('s-emailNewOrderSubject').value,
+        emailNewOrderBody:          $('s-emailNewOrderBody').value,
+        emailClientReceivedSubject: $('s-emailClientReceivedSubject').value,
+        emailClientReceivedBody:    $('s-emailClientReceivedBody').value,
+        emailClientPaidSubject:     $('s-emailClientPaidSubject').value,
+        emailClientPaidBody:        $('s-emailClientPaidBody').value,
+        emailClientCompletedSubject: $('s-emailClientCompletedSubject').value,
+        emailClientCompletedBody:    $('s-emailClientCompletedBody').value,
+      };
+      await api('/settings', { method: 'PATCH', body: JSON.stringify(payload) });
+      toast('Settings saved', 'success');
+    } catch (err) { toast(err.message, 'error'); }
+    finally { btn.disabled = false; btn.textContent = 'Save Changes'; }
+  });
+
+  // ═══════════════════════════════════════════════════════════
+  //  EMAILS
+  // ═══════════════════════════════════════════════════════════
+  $('refresh-emails').addEventListener('click', loadEmails);
+  $('filter-email-status').addEventListener('change', loadEmails);
+
+  async function loadEmails() {
+    const params = new URLSearchParams();
+    const status = $('filter-email-status').value;
+    if (status) params.set('status', status);
+    try {
+      const data = await api('/emails?' + params.toString());
+      renderEmails(data.logs);
+    } catch (err) { toast(err.message, 'error'); }
+  }
+
+  function renderEmails(logs) {
+    const tbody = $('emails-body');
+    if (!logs.length) {
+      tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No emails sent yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = logs.map(l => `
+      <tr>
+        <td>${escape(l.to)}</td>
+        <td>${escape(l.subject || '—')}</td>
+        <td><small>${escape(l.type || '—')}</small></td>
+        <td><span class="tag tag-${l.status === 'sent' ? 'paid' : 'failed'}">${escape(l.status)}</span></td>
+        <td><small style="color:#b91c1c;">${escape(l.error || '')}</small></td>
+        <td><small>${escape(fmtDate(l.createdAt))}</small></td>
+      </tr>`).join('');
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  //  BOOT
+  // ═══════════════════════════════════════════════════════════
+  (async function boot() {
+    if (!state.token) { showLogin(); return; }
+    try {
+      await api('/me');
+      showApp();
+      switchTab('dashboard');
+    } catch {
+      logout();
+    }
+  })();
+
+})();
+</script>
+</body>
+</html>
